@@ -20,6 +20,7 @@ Live design goals: dark frosted-glass UI, a deep purple → orange gradient pale
 ```
 portfolio-website/
 ├── app.py                          # Flask routes + hardcoded project data
+├── build_static.py                 # Renders every route to static HTML in dist/
 ├── requirements.txt                # Python dependencies
 ├── package.json                    # Tailwind dev dependency + build script
 ├── tailwind.config.js              # Tailwind configuration
@@ -97,6 +98,16 @@ python app.py
 
 The site will be available at [http://localhost:5000](http://localhost:5000).
 
+### 6. Build and preview the static site
+```bash
+python build_static.py
+python -m http.server 8000 --directory dist
+```
+
+The static version will be available at [http://localhost:8000](http://localhost:8000).
+
+The build finds the pages from the routes in `app.py`, so a new route is picked up automatically. It stops with an error if a route takes URL parameters, doesn't accept GET, or doesn't return a 200. `dist/` is deleted and recreated on every build, so don't edit files in it.
+
 ---
 
 ## Design System
@@ -141,9 +152,18 @@ Remember to rebuild Tailwind after template edits if you add new utility classes
 
 ## Deployment
 
+Make sure `static/css/main.css` is built before deploying. Neither option below rebuilds it.
+
+### Render web service (current deployment)
+
 The app is production-ready with Gunicorn:
 ```bash
 gunicorn app:app
 ```
 
-Make sure `static/css/main.css` is built before deploying.
+### Render Static Site
+
+| Setting           | Value                                                          |
+| ----------------- | -------------------------------------------------------------- |
+| Build command     | `pip install -r requirements.txt && python build_static.py`    |
+| Publish directory | `dist`                                                         |
