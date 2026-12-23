@@ -19,9 +19,9 @@
 <div class="max-w-6xl mx-auto">
     <div class="section-eyebrow mb-6" style="padding: 0 4px;">Selected Work</div>
 
-    <div class="grid md:grid-cols-2 sm:grid-cols-1 gap-5">
+    <div class="showcase-list">
         {% for project in projects %}
-        {% include 'components/projects_card.html' %}
+        {% include 'components/showcase_card.html' %}
         {% endfor %}
     </div>
 </div>

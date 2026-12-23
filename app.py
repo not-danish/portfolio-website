@@ -49,28 +49,32 @@ def datascience():
 def webdev():
     projects = [
         {
-            'topic': 'Flask | Firebase | JavaScript',
+            'topic': 'Crowd-sourced rankings',
             'title': 'WC26 Arena',
             'subtitle': (
-                "A crowd-sourced ranking of every player at the 2026 World Cup. You're shown two players, you pick "
-                "the better one, and each vote updates their Elo ratings on a live leaderboard.<br><br>"
-                "It covers 1,243 players from 48 nations, with fixtures, a knockout bracket, a Best XI and a "
-                "Higher or Lower game."
+                "Who was the best player at the 2026 World Cup? You're shown two players and pick the better one, "
+                "and each vote updates a live Elo leaderboard of 1,243 players from 48 nations. There's also a "
+                "knockout bracket, a Best XI and a Higher or Lower game."
             ),
-            'link': 'https://wc26arena.com',
-            'link_text': 'Visit Site'
+            'tags': ['Flask', 'Firebase', 'JavaScript', 'Elo Ratings'],
+            'image': 'img/wc26arena.webp',
+            'image_alt': 'WC26 Arena voting screen, asking which of two footballers is better',
+            'display_url': 'wc26arena.com',
+            'link': 'https://wc26arena.com'
         },
         {
-            'topic': 'React | TypeScript | Supabase | AI Agents',
+            'topic': 'Multi-agent AI',
             'title': 'Market Congress',
             'subtitle': (
                 "An AI legislature that predicts stock moves. Eleven representatives, five senators, a President and "
-                "a Chief Justice debate each prediction as a bill, and only the ones that survive get published.<br><br>"
-                "The site shows how every seat voted, round by round, with the case and evidence behind each bill. "
-                "For research and education only, not investment advice."
+                "a Chief Justice treat each prediction as a bill, and you can replay how every seat voted, round by "
+                "round. For research and education only, not investment advice."
             ),
-            'link': 'https://sdanish.com/market-congress',
-            'link_text': 'Visit Site'
+            'tags': ['React', 'TypeScript', 'Supabase', 'AI Agents'],
+            'image': 'img/market-congress.webp',
+            'image_alt': 'Market Congress chamber, with House seats coloured by a 9 to 2 vote on a stock prediction',
+            'display_url': 'sdanish.com/market-congress',
+            'link': 'https://sdanish.com/market-congress'
         }
     ]
 

@@ -247,6 +247,49 @@
             margin-bottom: 10px;
             font-family: 'Space Grotesk', sans-serif;
         }
+
+        /* Showcase card: large screenshot beside the project text, sides alternate */
+        .showcase-list { display: grid; gap: 32px; margin-bottom: 56px; }
+        .showcase {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+            padding: 20px;
+        }
+        .showcase-frame {
+            align-self: center;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #0b0c10;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+        .showcase-frame img { display: block; width: 100%; height: auto; }
+        .showcase-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 12px;
+            background: #1d1a20;
+        }
+        .showcase-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+        .showcase-bar span { margin-left: 8px; font-size: 0.72rem; color: rgba(227, 216, 241, 0.7); }
+        .showcase-text { align-self: center; padding: 4px; }
+        .showcase-title { font-size: 1.75rem; font-weight: 700; line-height: 1.2; color: #FDFFFC; margin-bottom: 12px; }
+        .showcase-text p { font-size: 0.925rem; line-height: 1.65; color: rgba(227, 216, 241, 0.82); }
+        .showcase-tags { margin: 16px -2px 22px; }
+        .showcase-link { font-size: 0.875rem; padding: 10px 20px; }
+        .showcase-link:hover { transform: none; }
+        /* Makes the whole card clickable */
+        .showcase-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+        .showcase-link:focus-visible { outline: none; }
+        .showcase-link:focus-visible::after { outline: 3px solid #DAFF7D; outline-offset: 3px; }
+        @media (min-width: 900px) {
+            .showcase { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 36px; padding: 28px; }
+            .showcase:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
+            .showcase:nth-child(even) .showcase-frame { order: 2; }
+        }
     </style>
 </head>
 
