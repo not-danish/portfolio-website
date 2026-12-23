@@ -16,18 +16,13 @@
 
 {% block body_content %}
 
-<div class="max-w-6xl mx-auto" style="margin-top: 48px; text-align: center;">
-    <div class="glass-card p-12" style="max-width: 520px; margin: 0 auto;">
-        <div style="font-size: 3rem; margin-bottom: 16px;">🚧</div>
-        <h2 class="display" style="font-size: 1.5rem; font-weight: 700; color: #FDFFFC; margin-bottom: 10px;">Under Construction</h2>
-        <p style="font-size: 0.9rem; color: rgba(227,216,241,0.6); line-height: 1.6;">
-            Web dev projects are on their way. In the meantime, check out the data science work!
-        </p>
-        <div style="margin-top: 24px;">
-            <a href="/projects/data" class="btn-primary" style="font-size: 0.9rem;">
-                View Data Science Projects →
-            </a>
-        </div>
+<div class="max-w-6xl mx-auto">
+    <div class="section-eyebrow mb-6" style="padding: 0 4px;">Selected Work</div>
+
+    <div class="grid md:grid-cols-2 sm:grid-cols-1 gap-5">
+        {% for project in projects %}
+        {% include 'components/projects_card.html' %}
+        {% endfor %}
     </div>
 </div>
 

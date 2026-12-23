@@ -47,7 +47,35 @@ def datascience():
 
 @app.route('/projects/webdev')
 def webdev():
-    return(render_template("webdev.html")) 
+    projects = [
+        {
+            'topic': 'Flask | Firebase | JavaScript',
+            'title': 'WC26 Arena',
+            'subtitle': (
+                "A crowd-sourced ranking of every player at the 2026 World Cup. You're shown two players, you pick "
+                "the better one, and each vote updates their Elo ratings on a live leaderboard.<br><br>"
+                "It covers 1,243 players from 48 nations, with fixtures, a knockout bracket, a Best XI and a "
+                "Higher or Lower game."
+            ),
+            'link': 'https://wc26arena.com',
+            'link_text': 'Visit Site'
+        },
+        {
+            'topic': 'React | TypeScript | Supabase | AI Agents',
+            'title': 'Market Congress',
+            'subtitle': (
+                "An AI legislature that predicts stock moves. Eleven representatives, five senators, a President and "
+                "a Chief Justice debate each prediction as a bill, and only the ones that survive get published.<br><br>"
+                "The site shows how every seat voted, round by round, with the case and evidence behind each bill. "
+                "For research and education only, not investment advice."
+            ),
+            'link': 'https://sdanish.com/market-congress',
+            'link_text': 'Visit Site'
+        }
+    ]
+
+    return(render_template("webdev.html",
+                           projects = projects))
 
 @app.route("/celestial")
 def celestial():
